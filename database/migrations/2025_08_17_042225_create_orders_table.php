@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('table_number')->nullable(); // nomor meja
+            $table->unsignedInteger('total'); // total rupiah
+            $table->string('status')->default('pending'); // pending, paid, canceled
             $table->timestamps();
         });
     }
